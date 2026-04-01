@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文本批量替换</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#f6f8fa}
+.container{max-width:800px;margin:40px auto;background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.06);padding:32px}
+h2{margin:0 0 20px 0;color:#1f2328}
+label{font-size:14px;color:#333;margin-bottom:6px;display:block}
+textarea,input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #d1d9e0;font-size:14px;margin-bottom:16px}
+textarea{height:160px;resize:vertical}
+.btn-group{display:flex;gap:10px;margin:10px 0 20px}
+button{padding:12px 20px;border-radius:12px;border:none;font-size:14px;cursor:pointer;transition:0.2s;flex:1;background:#0969da;color:#fff}
+button:hover{background:#085fc3}
+.result{background:#f6f8fa;padding:20px;border-radius:12px;white-space:pre-wrap;word-break:break-all;min-height:60px;border:1px solid #e1e4e7}
+.back{display:inline-block;margin-bottom:20px;font-size:14px;color:#0969da;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="container">
+<a href="index.html" class="back">← 返回主页</a>
+<h2>文本批量替换</h2>
+
+<label>原始文本</label>
+<textarea id="ori"></textarea>
+
+<label>查找内容</label>
+<input id="find" placeholder="输入要被替换的文字">
+
+<label>替换为</label>
+<input id="rep" placeholder="输入新内容">
+
+<div class="btn-group">
+<button onclick="doReplace()">替换</button>
+<button onclick="copyResult()">复制结果</button>
+</div>
+
+<div class="result" id="output"></div>
+</div>
+
+<script>
+function doReplace(){
+let o=document.getElementById("ori").value;
+let f=document.getElementById("find").value;
+let r=document.getElementById("rep").value;
+document.getElementById("output").innerText=o.split(f).join(r);
+}
+function copyResult(){
+let t=document.getElementById("output").innerText;
+if(!t){alert("请先生成结果");return}
+navigator.clipboard.writeText(t);
+alert("✅ 已复制");
+}
+</script>
+</body>
+</html>

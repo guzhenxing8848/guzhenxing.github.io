@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 提示词工具箱</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#f6f8fa}
+.container{max-width:800px;margin:40px auto;background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,0.06);padding:32px}
+.back{display:inline-block;margin-bottom:20px;font-size:14px;color:#0969da;text-decoration:none}
+h2{margin:0 0 8px 0;color:#1f2328}
+.desc{margin:0 0 24px 0;color:#656d76;font-size:14px}
+.card{border:1px solid #e1e4e7;border-radius:14px;padding:20px;margin-bottom:16px}
+.card-title{font-weight:600;font-size:15px;margin-bottom:8px;color:#1f2328}
+.card-desc{font-size:13px;color:#656d76;margin-bottom:12px}
+textarea{width:100%;height:110px;border-radius:12px;border:1px solid #d1d9e0;padding:14px;font-size:14px;resize:none}
+.copy-btn{margin-top:12px;padding:10px 16px;background:#0969da;color:#fff;border:none;border-radius:12px;cursor:pointer;font-size:14px}
+.copy-btn:hover{background:#085fc3}
+</style>
+</head>
+<body>
+<div class="container">
+<a href="index.html" class="back">← 返回主页</a>
+<h2>AI 高效提示词工具箱</h2>
+<p class="desc">一键复制，适配豆包 / ChatGPT / 文心一言</p>
+
+<div class="card">
+<div class="card-title">📄 简历优化</div>
+<div class="card-desc">突出成果、动词开头、大厂风格</div>
+<textarea class="pw">你是资深HR简历优化专家。
+请把我的内容优化为：
+1. 简洁专业、突出数据成果
+2. 动词开头，符合招聘偏好
+我的内容：{粘贴内容}</textarea>
+<button class="copy-btn" onclick="copy(this)">复制提示词</button>
+</div>
+
+<div class="card">
+<div class="card-title">📊 Excel 公式生成</div>
+<div class="card-desc">直接生成可用公式 + 简单解释</div>
+<textarea class="pw">你是Excel高手。
+请根据我的需求，给出可直接使用的公式，并简要说明用法。
+需求：{描述需求}</textarea>
+<button class="copy-btn" onclick="copy(this)">复制提示词</button>
+</div>
+
+<div class="card">
+<div class="card-title">💼 周报 / 工作总结</div>
+<div class="card-desc">结构清晰、重点突出、专业简洁</div>
+<textarea class="pw">你是职场写作助手。
+请根据我提供的内容，生成一份条理清晰、重点突出的工作周报/总结。
+内容：{粘贴内容}</textarea>
+<button class="copy-btn" onclick="copy(this)">复制提示词</button>
+</div>
+
+<div class="card">
+<div class="card-title">✍️ 小红书文案</div>
+<div class="card-desc">爆款标题 + 干货正文</div>
+<textarea class="pw">你是小红书爆款文案师。
+围绕主题【{主题}】生成：
+1. 3个吸睛标题
+2. 500字左右干货正文
+风格：真实、有用、不浮夸</textarea>
+<button class="copy-btn" onclick="copy(this)">复制提示词</button>
+</div>
+
+</div>
+
+<script>
+function copy(el){
+let t=el.parentElement.querySelector('.pw').value;
+navigator.clipboard.writeText(t);
+alert("✅ 提示词已复制");
+}
+</script>
+</body>
+</html>
